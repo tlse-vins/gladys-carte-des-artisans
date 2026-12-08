@@ -39,6 +39,7 @@ src/widgets.js                    widget content (manifest `widgets`)
 src/scenes.js                     scene action (manifest `scene_actions`)
 src/geo.js, src/config.js         distances; (empty) config defaults
 scripts/metiers.mjs               fills the manifest trade lists from the site export
+dev/                              local Gladys in Docker-in-Docker (dev/README.md)
 gladys-assistant-integration.json manifest
 docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
 test/                             node --test, fake Gladys + fake website (fixtures.js)

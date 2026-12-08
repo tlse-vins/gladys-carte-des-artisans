@@ -28,6 +28,7 @@ src/widgets.js     contenu du widget (card-list)
 src/scenes.js      action de scène
 src/geo.js         distances
 scripts/metiers.mjs  remplit les listes « Métier » du manifest
+dev/               Gladys de test en Docker-in-Docker (dev/README.md)
 ```
 
 Les données viennent de l'export léger du site,

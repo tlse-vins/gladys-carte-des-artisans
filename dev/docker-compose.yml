@@ -1,0 +1,32 @@
+# Gladys de test pour l'intégration Carte des artisans (poste de développement).
+#
+# Gladys exige le réseau « host » : en réseau bridge, le réseau
+# gladys-integrations interdit les échanges entre conteneurs et l'intégration
+# ne peut joindre Gladys. Docker Desktop n'active pas ce mode par défaut ; on
+# fait donc tourner un démon Docker dans un conteneur (Docker-in-Docker) où
+# Gladys est en réseau host et lance lui-même le conteneur de l'intégration.
+# Tout reste dans ce conteneur : rien ne touche les autres projets Docker.
+#
+# Démarrage et installation : dev/lancer.ps1 (voir dev/README.md).
+
+name: gladys-test
+
+services:
+  docker:
+    image: docker:29-dind
+    container_name: gladys-test
+    privileged: true
+    restart: unless-stopped
+    environment:
+      DOCKER_TLS_CERTDIR: ''
+    ports:
+      - '8800:8800'
+    volumes:
+      # Images et conteneurs du démon interne (Gladys, intégration)
+      - docker-interne:/var/lib/docker
+      # Base et dossiers /data des intégrations
+      - gladys-donnees:/var/lib/gladysassistant
+
+volumes:
+  docker-interne:
+  gladys-donnees:
